@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RishaBill: Billing for Soni Mens Wear</title>
+<meta name="claude:search" content="RishaBill is a Marg ERP style billing software prototype by RishaTech for a menswear store. Keyboard-driven sale entry, sale return, purchase entry, stock status, party ledger, day book and item master, with a bill print preview that opens on demand. Green billing-software look, exports to Excel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#e9efdd;--panel:#f7faef;--ink:#14231a;--mut:#56664f;--line:#b4c3a4;--bar:#1f5a3a;--barink:#fff;--acc:#b4530a;--fld:#fff;--sel:#d6e6c3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1712;--panel:#15221a;--ink:#e3eee6;--mut:#9db0a3;--line:#2a3d31;--bar:#2c7a52;--acc:#f0a35e;--fld:#0f1a14;--sel:#1f3a2b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1712;--panel:#15221a;--ink:#e3eee6;--mut:#9db0a3;--line:#2a3d31;--bar:#2c7a52;--acc:#f0a35e;--fld:#0f1a14;--sel:#1f3a2b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+input,select,table,.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+.top{background:var(--bar);color:var(--barink);padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center}
+.top b{font-size:15px}.top small{opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:2px;background:var(--bar);padding:0 10px}
+nav button{font:500 12.5px "IBM Plex Sans",sans-serif;color:var(--barink);background:transparent;border:0;padding:8px 11px;cursor:pointer;opacity:.8}
+nav button.on{background:var(--bg);color:var(--ink);opacity:1;border-radius:6px 6px 0 0}
+.wrap{max-width:1200px;margin:0 auto;padding:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-bottom:14px}
+.bar{background:var(--bar);color:var(--barink);padding:5px 10px;font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.04em;border-radius:5px 5px 0 0}
+.hd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 12px;padding:10px}
+label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:2px}
+input,select{font-size:13px;color:var(--ink);background:var(--fld);border:1px solid var(--line);border-radius:3px;padding:5px 6px;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid var(--bar);outline-offset:-1px;background:var(--sel)}input[readonly]{opacity:.75}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th{font:600 11.5px "IBM Plex Mono",monospace;text-align:left;padding:5px 6px;border-block:1px solid var(--line);background:var(--sel)}
+td{padding:2px;border-bottom:1px solid var(--line)}td.p6{padding:6px}td input{border-radius:0;border-color:transparent;background:transparent}
+.n{text-align:right}.amt{text-align:right;font-weight:600;padding-right:8px;white-space:nowrap}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:16px}.x:hover{color:var(--acc)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.sum>div{background:var(--panel);padding:8px 10px;font:13px/1.7 "IBM Plex Mono",monospace}.sum span{float:right}
+.big{font-size:20px;font-weight:600;color:var(--bar)}@media(prefers-color-scheme:dark){.big{color:#6fd1a0}}
+.btns{display:flex;flex-wrap:wrap;gap:6px;padding:10px;align-items:center}
+button.b{font:600 12.5px "IBM Plex Mono",monospace;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 12px;border-radius:4px;cursor:pointer}
+button.b.p{background:var(--bar);color:var(--barink);border-color:var(--bar)}
+.msg{padding:0 10px 10px;min-height:26px;font-size:13px;color:var(--mut)}.msg.e{color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.card{padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px}.card b{display:block;font:600 21px "IBM Plex Mono",monospace;color:var(--bar)}
+.low{color:var(--acc);font-weight:600}.hide{display:none}.mutt{color:var(--mut);padding:12px}
+tr.pk{cursor:pointer}tr.pk:hover{background:var(--sel)}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.6);overflow:auto;padding:16px 10px;z-index:20}
+.ovbar{max-width:340px;margin:0 auto 10px;background:var(--panel);border-radius:6px;padding:8px 10px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:12.5px}
+.rc{background:#fff;color:#111;font:12.5px/1.45 "IBM Plex Mono",monospace;padding:16px 14px;max-width:340px;margin:0 auto;border:1px solid #ccc}
+.rc h3{margin:0;text-align:center;font:700 17px "IBM Plex Mono",monospace}.rc .c{text-align:center}
+.rc hr{border:0;border-top:1px dashed #555;margin:7px 0}.rc table{font-size:12px}.rc th{background:none;border:0;border-bottom:1px solid #555;color:#111;padding:2px}
+.rc td{border:0;padding:2px;color:#111}.rc .kv{display:flex;justify-content:space-between;gap:8px}.rc .r{text-align:right}.rc .net{font-weight:700;font-size:15px}
+.rc small{font-size:10.5px;color:#333;display:block}
+@media print{body>*:not(#ov){display:none!important}#ov{position:static;background:none;padding:0;overflow:visible}.nopr{display:none!important}.rc{border:0}}
+body.locked>.top,body.locked>nav,body.locked>.wrap{display:none}
+#lg{display:flex;align-items:center;justify-content:center;padding:40px 16px;min-height:60vh}#lg.hide{display:none}
+.lgc{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}.lgc .in{padding:16px;display:grid;gap:10px}
+#lge{min-height:20px;font-size:13px;color:var(--acc)}
+footer{max-width:1200px;margin:10px auto 0;padding:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12px;line-height:1.6}footer b{color:var(--ink)}
+</style>
+</head>
+<body class="locked">
+<div class="top"><div><b id="hs">STORE</b><br><small id="ha"></small></div><span><small class="mono" id="hb"></small> <button class="b" id="lo" style="margin-left:10px">LOGOUT</button></span></div>
+<nav id="nav"></nav>
+<div class="wrap">
+ <section id="v_s"></section><section id="v_r" class="hide"></section><section id="v_p" class="hide"></section>
+ <section id="v_stock" class="hide"><div class="box"><div class="bar">STOCK STATUS</div><div class="sc"><table style="min-width:680px"><thead><tr><th>PRODUCT</th><th class="n">OPENING</th><th class="n">PURCHASED</th><th class="n">SOLD</th><th class="n">RETURNED</th><th class="n">CLOSING</th><th class="n">STOCK VALUE</th></tr></thead><tbody id="stl"></tbody></table></div></div></section>
+ <section id="v_led" class="hide">
+  <div class="box"><div class="bar">LEDGER A/C</div>
+   <div class="hd"><div><label>Party name</label><input id="lp" list="parties" autocomplete="off" placeholder="Type or pick a party"></div>
+    <div><label>Entry</label><select id="lt"><option>Receipt</option><option>Payment</option></select></div>
+    <div><label>Amount (₹)</label><input id="la" type="number" min="0" step="any"></div>
+    <div><label>Note</label><input id="ln" maxlength="60"></div></div>
+   <div class="btns"><button class="b p" id="lad">ADD ENTRY</button><span id="lmsg" class="mut" style="color:var(--mut)"></span></div>
+   <div class="sc"><table style="min-width:560px"><thead><tr><th>DATE</th><th>PARTICULARS</th><th class="n">DEBIT</th><th class="n">CREDIT</th><th class="n">BALANCE</th></tr></thead><tbody id="lst"></tbody></table></div></div>
+  <div class="box"><div class="bar">ALL PARTIES (credit entries only)</div><div class="sc"><table style="min-width:420px"><tbody id="lpl"></tbody></table></div></div>
+ </section>
+ <section id="v_book" class="hide"><div class="box"><div class="bar">DAY BOOK</div>
+  <div class="btns"><select id="bf" style="width:auto"><option value="ALL">All vouchers</option><option value="S">Sales</option><option value="R">Sale returns</option><option value="P">Purchases</option></select><button class="b p" id="xl" hidden>EXPORT TO EXCEL</button><span id="bcnt" style="color:var(--mut)"></span></div>
+  <div class="sc"><table style="min-width:700px"><thead><tr><th>TYPE</th><th>NO.</th><th>DATE</th><th>PARTY</th><th class="n">PAIRS</th><th class="n">AMOUNT</th><th></th></tr></thead><tbody id="bl"></tbody></table></div></div></section>
+ <section id="v_master" class="hide">
+  <div class="box"><div class="bar">ITEM MASTER</div>
+   <div class="hd"><div style="grid-column:span 2"><label>Product name</label><input id="mn" maxlength="60"></div><div><label>M.R.P.</label><input id="mm" type="number" min="0" step="any"></div><div><label>Sale rate</label><input id="mr" type="number" min="0" step="any"></div><div><label>Purchase rate</label><input id="mc" type="number" min="0" step="any"></div><div><label>Opening stock</label><input id="mo" type="number" min="0" step="1"></div></div>
+   <div class="btns"><button class="b p" id="madd">ADD / UPDATE ITEM</button><span id="mmsg" style="color:var(--mut)"></span></div>
+   <div class="sc"><table style="min-width:560px"><thead><tr><th>PRODUCT</th><th class="n">M.R.P.</th><th class="n">RATE</th><th class="n">COST</th><th class="n">OPEN</th><th></th></tr></thead><tbody id="ml"></tbody></table></div></div>
+  <div class="box"><div class="bar">STORE DETAILS (printed on the bill)</div><div class="hd"><div><label>Store name</label><input id="sn"></div><div><label>Address</label><input id="sa"></div><div><label>GSTIN</label><input id="sg"></div><div><label>Software name</label><input id="sb"></div></div></div>
+  <div class="box"><div class="bar">LOGIN</div><div class="hd"><div><label>User ID</label><input value="sonideos" readonly></div><div><label>Current password</label><input id="cp" type="password" autocomplete="current-password"></div><div><label>New password (min. 6 characters)</label><input id="np" type="password" autocomplete="new-password"></div></div><div class="btns"><button class="b p" id="cpb">CHANGE PASSWORD</button><span id="cpm" style="color:var(--mut)"></span></div></div>
+ </section>
+ <section id="v_day" class="hide"><div class="cards" id="dc"></div>
+  <div class="box" style="padding:12px"><b>Not in this prototype yet</b><div style="color:var(--mut);margin-top:6px">Outstanding report · GSTR-1 / 3B · Barcode · Purchase return · Real printer output · Multi-user login</div></div></section>
+</div>
+<div id="lg"><div class="lgc"><div class="bar">LOGIN</div><div class="in"><div id="lgt" style="font-weight:600"></div><div><label>User ID</label><input id="lu" autocomplete="username" autocapitalize="none"></div><div><label>Password</label><input id="lpw" type="password" autocomplete="current-password"></div><button class="b p" id="lgo">LOGIN</button><div id="lge" role="alert"></div></div></div></div>
+<footer id="ft"><div><b id="fs"></b> · <span id="fa"></span></div><div id="fl"></div><div id="fx" style="margin-top:4px"></div></footer>
+<datalist id="prods"></datalist><datalist id="parties"></datalist>
+<div id="ov" class="hide"><div class="ovbar nopr"><b>Print preview</b><span style="color:var(--mut)">To print or save as PDF, use Export → PDF at the top of the page.</span><button class="b" id="ovx">CLOSE</button></div><div id="ovb"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2=n=>Math.round(n*100)/100,inr=n=>Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const DEF=[['Formal Shirt',1299,999,650],['Casual Shirt',999,799,500],['Cotton T-Shirt',599,449,250],['Jeans',1799,1399,850],['Formal Trouser',1499,1199,700],['Kurta',1199,899,520],['Blazer',3999,3299,2000],['Jacket',2499,1999,1100],['Track Pant',799,599,320],['Vest (innerwear)',199,149,80],['Socks (pair)',99,79,40],['Handkerchief',79,59,30]].map(([name,mrp,rate,cost])=>({name,mrp,rate,cost,open:10}));
+let shop=ls.get('rb_shop',{brand:'RishaBill',name:'SONI MENS WEAR',addr:'',gstin:''}),items=ls.get('rb_items',DEF),txs=ls.get('rb_tx',[]),led=ls.get('rb_led',[]),dl=null,cur='s';
+const TY={S:'SALE',R:'SALE RETURN',P:'PURCHASE'},gstRate=r=>r>2500?18:5,find=n=>items.find(i=>i.name.toLowerCase()===String(n).trim().toLowerCase());
+const dstr=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear(),tstr=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+const nextNo=t=>{const base={S:22289,R:0,P:0}[t],n=txs.filter(x=>x.type===t).reduce((m,x)=>Math.max(m,parseInt(String(x.no).replace(/\D/g,''))||0),base)+1;return {S:'A',R:'SR',P:'PU'}[t]+String(n).padStart(6,'0')};
+const O=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],TN=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function W(n){if(n<20)return O[n];if(n<100)return TN[n/10|0]+(n%10?' '+O[n%10]:'');if(n<1000)return O[n/100|0]+' Hundred'+(n%100?' '+W(n%100):'');if(n<100000)return W(n/1000|0)+' Thousand'+(n%1000?' '+W(n%1000):'');if(n<10000000)return W(n/100000|0)+' Lakh'+(n%100000?' '+W(n%100000):'');return String(n)}
+const words=n=>{const i=Math.floor(n),p=Math.round((n-i)*100);return 'Rs. '+(i?W(i):'Zero')+(p?' and '+W(p)+' Paise':'')+' only'};
+const F=(id,l,a='')=>'<div><label>'+l+'</label><input class="fld" id="'+id+'" '+a+'></div>',SEL=(id,l,o)=>'<div><label>'+l+'</label><select class="fld" id="'+id+'">'+o.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('')+'</select></div>',RO=(k,l)=>'<div><label>'+l+'</label><input id="'+k+'_no" readonly></div><div><label>Date</label><input id="'+k+'_dt" readonly></div>';
+function sec(k,title,hd,info){return '<div class="box" data-k="'+k+'"><div class="bar">'+title+'</div><div class="hd">'+hd+'</div><div class="sc"><table style="min-width:720px"><thead><tr><th style="width:32%">PRODUCT</th><th>ARTICLE/SIZE</th><th>M.R.P.</th><th>QTY</th><th>RATE</th><th>DIS %</th><th class="n">AMOUNT</th><th></th></tr></thead><tbody id="'+k+'_rows"></tbody></table></div>'+
+ '<div class="sum"><div><div>Item : <span id="'+k+'_iN">-</span></div><div>Article : <span id="'+k+'_iS">-</span></div><div>Stock : <span id="'+k+'_iK">-</span></div></div><div><div>Value : <span id="'+k+'_sub">0.00</span></div><div>Discount : <span id="'+k+'_dis">0.00</span></div><div>Pairs : <span id="'+k+'_qty">0</span></div></div><div><div>GST included : <span id="'+k+'_gst">0.00</span></div><div>'+info+'</div><div class="big" id="'+k+'_net">0.00</div></div></div>'+
+ '<div class="btns"><button class="b p" id="'+k+'_save">SAVE [F2]</button><button class="b p" id="'+k+'_sp">SAVE &amp; PRINT [F3]</button><button class="b" id="'+k+'_pr">PRINT PREVIEW</button><button class="b" id="'+k+'_add">+ ROW</button><button class="b" id="'+k+'_clr">CLEAR</button></div><div class="msg" id="'+k+'_msg" role="status" aria-live="polite">Enter moves to the next box. Enter on the last box adds a new row.</div></div>'}
+function addRow(k){
+ const tr=document.createElement('tr');
+ tr.innerHTML='<td><input class="fld p" list="prods" autocomplete="off" aria-label="Product"></td><td><input class="fld s" placeholder="Size" aria-label="Size"></td><td><input class="fld m n" type="number" min="0" step="any" aria-label="MRP"></td><td><input class="fld q n" type="number" min="0" step="1" value="1" aria-label="Qty"></td><td><input class="fld r n" type="number" min="0" step="any" aria-label="Rate"></td><td><input class="fld d n" type="number" min="0" max="100" step="any" value="0" aria-label="Discount percent"></td><td class="amt">0.00</td><td><button class="x" aria-label="Remove row" tabindex="-1">×</button></td>';
+ tr.querySelector('.x').onclick=()=>{tr.remove();if(!$('#'+k+'_rows').children.length)addRow(k);refresh(k)};
+ $('#'+k+'_rows').appendChild(tr);return tr;
+}
+const v=id=>($('#'+id)||{}).value||'';
+function stockMap(){const m={};items.forEach(i=>m[i.name.toLowerCase()]={i,open:+i.open||0,pur:0,sold:0,ret:0});txs.forEach(t=>t.lines.forEach(l=>{const e=m[l.name.toLowerCase()];if(!e)return;if(t.type==='P')e.pur+=l.qty;else if(t.type==='S')e.sold+=l.qty;else e.ret+=l.qty}));Object.values(m).forEach(e=>e.close=e.open+e.pur-e.sold+e.ret);return m}
+function draft(k){
+ const t={s:'S',r:'R',p:'P'}[k],lines=[];let sub=0;
+ $$('#'+k+'_rows tr').forEach(tr=>{const g=c=>tr.querySelector(c).value,q=+g('.q')||0,rate=+g('.r')||0,dis=+g('.d')||0,eff=r2(rate*(1-dis/100)),amt=r2(q*eff);
+  tr.querySelector('.amt').textContent=inr(amt);const name=g('.p').trim();if(name&&q>0){const mrp=+g('.m')||rate;lines.push({name,size:g('.s').trim(),qty:q,mrp,rate:eff,amt});sub+=(k==='p'?rate:mrp)*q}});
+ sub=r2(sub);const net=r2(lines.reduce((s,l)=>s+l.amt,0)),d=new Date();
+ return{type:t,no:nextNo(t),date:dstr(d),time:tstr(d),party:v(k+'_cus').trim(),mob:v(k+'_mob').trim(),addr:v(k+'_adr').trim(),ref:(v(k+'_ref')||v(k+'_inv')).trim(),rem:v(k+'_rem').trim(),mode:v(k+'_mode')||'CASH',lines,sub,net,disc:r2(Math.max(0,sub-net)),gst:r2(lines.reduce((s,l)=>s+l.amt-l.amt/(1+gstRate(l.rate)/100),0)),pairs:lines.reduce((s,l)=>s+l.qty,0)};
+}
+function refresh(k){const b=draft(k);$('#'+k+'_no').value=b.no;$('#'+k+'_dt').value=b.date;$('#'+k+'_sub').textContent=inr(b.sub);$('#'+k+'_dis').textContent=inr(b.disc);$('#'+k+'_qty').textContent=b.pairs;$('#'+k+'_gst').textContent=inr(b.gst);$('#'+k+'_net').textContent=inr(b.net)}
+const msg=(k,t,e)=>{const m=$('#'+k+'_msg');m.textContent=t;m.className='msg'+(e?' e':'')};
+function clearForm(k){$$('[data-k="'+k+'"] .hd .fld').forEach(i=>{if(i.tagName!=='SELECT')i.value=''});$('#'+k+'_rows').innerHTML='';addRow(k);refresh(k);$('#'+k+'_rows .p').focus()}
+function rc(b){
+ const T=b.type,ttl={S:'',R:'SALE RETURN / CREDIT NOTE',P:'PURCHASE VOUCHER'}[T],nl={S:'Bill No.',R:'Return No.',P:'Voucher No.'}[T],pl={S:'Customer',R:'Customer',P:'Supplier'}[T];
+ const L=b.lines.map((l,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(l.name)+(l.size?'<small>'+esc(l.size)+'</small>':'')+'</td><td class="r">'+l.qty+'</td><td class="r">'+r2(l.mrp)+'</td><td class="r">'+r2(l.rate)+'</td><td class="r">'+r2(l.amt)+'</td></tr>').join('');
+ return '<div class="rc"><h3>'+esc(shop.name)+'</h3>'+(shop.addr?'<div class="c">'+esc(shop.addr)+'</div>':'')+(shop.gstin?'<div class="c">GSTIN: '+esc(shop.gstin)+'</div>':'')+(ttl?'<div class="c"><b>'+ttl+'</b></div>':'')+'<hr>'+
+ '<div class="kv"><span>'+pl+': '+esc(b.party||'CASH')+(T==='S'?'<br>Mobile : '+esc(b.mob)+'<br>User : ADMIN':(b.ref?'<br>Ref : '+esc(b.ref):''))+'</span><span>'+nl+' '+esc(b.no)+'<br>Date : '+esc(b.date)+'<br>Time : '+esc(b.time)+'</span></div><hr>'+
+ '<table><tr><th>S.</th><th>Description</th><th class="r">Qty</th><th class="r">MRP</th><th class="r">Rate</th><th class="r">Amt</th></tr>'+L+'</table><hr>'+
+ '<div class="r">Sub Total: '+inr(b.sub)+'<br>Discount: '+inr(b.disc)+'</div><hr><div class="r net">'+{S:'NET AMOUNT',R:'REFUND AMOUNT',P:'TOTAL'}[T]+' :- '+inr(b.net)+'</div><hr>'+
+ '<div>Item Qty: '+b.pairs+'</div><div style="margin:6px 0">'+esc(words(b.net))+'</div><hr>'+
+ (T==='S'?'<small>Terms &amp; Conditions :-<br>1. Goods once sold will not be taken back &amp; no cash refund.<br>2. Goods may be exchanged within 7 days only from the billing date.<br>3. No guarantee, no claim.</small>':'')+
+ '<div style="margin-top:8px">E.&amp;O.E &nbsp; For “'+esc(shop.name)+'”</div>'+(T==='S'?'<div class="c" style="margin-top:8px;font-weight:700">!!! THANKS !!! VISIT AGAIN !!!</div>':'')+'</div>';
+}
+const showRc=b=>{$('#ovb').innerHTML=rc(b);$('#ov').classList.remove('hide')};
+function save(k,pr){
+ const b=draft(k);
+ if(!b.lines.length){msg(k,'Add at least one product with a quantity.',1);return}
+ if(b.mode==='CREDIT'&&!b.party){msg(k,'Enter the party name for a credit entry.',1);return}
+ b.ts=Date.now();
+ if(k==='p')b.lines.forEach(l=>{const it=find(l.name);if(it)it.cost=l.rate;else items.push({name:l.name,mrp:l.mrp,rate:l.mrp,cost:l.rate,open:0})});
+ txs.unshift(b);ls.set('rb_tx',txs);ls.set('rb_items',items);clearForm(k);renderAll();
+ msg(k,TY[b.type]+' '+b.no+' saved. Amount ₹'+inr(b.net)+'.');if(pr)showRc(b);
+}
+function renderProds(){items.sort((a,b)=>a.name.localeCompare(b.name));$('#prods').innerHTML=items.map(i=>'<option value="'+esc(i.name)+'" label="MRP '+i.mrp+' · Rate '+i.rate+'"></option>').join('')}
+function parties(){const s=new Set();txs.forEach(t=>t.party&&s.add(t.party));led.forEach(e=>s.add(e.party));return [...s].sort()}
+function renderMaster(){
+ renderProds();
+ $('#ml').innerHTML=items.map((i,k)=>'<tr><td class="p6">'+esc(i.name)+'</td><td class="amt">'+inr(i.mrp)+'</td><td class="amt">'+inr(i.rate)+'</td><td class="amt">'+inr(i.cost)+'</td><td class="amt">'+(+i.open||0)+'</td><td><button class="x" data-k="'+k+'" aria-label="Remove '+esc(i.name)+'">×</button></td></tr>').join('');
+ $$('#ml [data-k]').forEach(b=>b.onclick=()=>{items.splice(+b.dataset.k,1);ls.set('rb_items',items);renderMaster()});
+}
+function renderStock(){
+ const m=Object.values(stockMap());let tv=0;
+ $('#stl').innerHTML=m.map(e=>{tv+=Math.max(0,e.close)*(+e.i.cost||0);return '<tr><td class="p6">'+esc(e.i.name)+'</td><td class="amt">'+e.open+'</td><td class="amt">'+e.pur+'</td><td class="amt">'+e.sold+'</td><td class="amt">'+e.ret+'</td><td class="amt'+(e.close<=3?' low':'')+'">'+e.close+(e.close<=3?' · LOW':'')+'</td><td class="amt">'+inr(Math.max(0,e.close)*(+e.i.cost||0))+'</td></tr>'}).join('')+'<tr><td class="p6" colspan="6"><b>TOTAL STOCK VALUE (at purchase rate)</b></td><td class="amt">'+inr(tv)+'</td></tr>';
+}
+function ledRows(p){
+ const pn=p.toLowerCase(),L=[];
+ txs.forEach(t=>{if((t.party||'').toLowerCase()!==pn||t.mode!=='CREDIT')return;L.push({ts:t.ts,d:t.date,n:TY[t.type]+' '+t.no,dr:t.type==='S'?t.net:0,cr:t.type==='S'?0:t.net})});
+ led.forEach(e=>{if(e.party.toLowerCase()===pn)L.push({ts:e.ts,d:e.date,n:e.type+(e.note?' – '+e.note:''),dr:e.type==='Payment'?e.amt:0,cr:e.type==='Receipt'?e.amt:0})});
+ L.sort((a,b)=>a.ts-b.ts);let bal=0;L.forEach(r=>{bal=r2(bal+r.dr-r.cr);r.bal=bal});return L;
+}
+const balTxt=b=>inr(Math.abs(b))+(b>0?' Dr':b<0?' Cr':'');
+function renderLed(){
+ $('#parties').innerHTML=parties().map(p=>'<option value="'+esc(p)+'">').join('');
+ const p=$('#lp').value.trim(),R=p?ledRows(p):[];
+ $('#lst').innerHTML=!p?'<tr><td colspan="5" class="mutt">Type or pick a party to see the statement.</td></tr>':R.length?R.map(r=>'<tr><td class="p6">'+esc(r.d)+'</td><td>'+esc(r.n)+'</td><td class="amt">'+(r.dr?inr(r.dr):'')+'</td><td class="amt">'+(r.cr?inr(r.cr):'')+'</td><td class="amt">'+balTxt(r.bal)+'</td></tr>').join('')+'<tr><td class="p6" colspan="4"><b>CLOSING BALANCE</b></td><td class="amt">'+balTxt(R[R.length-1].bal)+'</td></tr>':'<tr><td colspan="5" class="mutt">No credit entries for this party yet.</td></tr>';
+ const P=parties();
+ $('#lpl').innerHTML=P.length?P.map(n=>{const r=ledRows(n),b=r.length?r[r.length-1].bal:0;return '<tr class="pk" data-p="'+esc(n)+'"><td class="p6">'+esc(n)+'</td><td class="amt">'+balTxt(b)+'</td></tr>'}).join(''):'<tr><td class="mutt">No parties yet. Names from credit sales, returns and purchases appear here.</td></tr>';
+ $$('#lpl [data-p]').forEach(r=>r.onclick=()=>{$('#lp').value=r.dataset.p;renderLed()});
+}
+function renderBook(){
+ const f=$('#bf').value,L=txs.filter(t=>f==='ALL'||t.type===f);
+ $('#bcnt').textContent=L.length+(L.length===1?' voucher':' vouchers');
+ $('#bl').innerHTML=L.length?L.map(t=>'<tr><td class="p6">'+TY[t.type]+'</td><td>'+esc(t.no)+'</td><td>'+esc(t.date)+' '+esc(t.time)+'</td><td>'+esc(t.party||'CASH')+(t.mode==='CREDIT'?' (credit)':'')+'</td><td class="amt">'+t.pairs+'</td><td class="amt">'+inr(t.net)+'</td><td><button class="b" data-t="'+txs.indexOf(t)+'">PRINT</button></td></tr>').join(''):'<tr><td colspan="7" class="mutt">No vouchers yet.</td></tr>';
+ $$('#bl [data-t]').forEach(b=>b.onclick=()=>showRc(txs[+b.dataset.t]));
+}
+function renderDay(){
+ const d=dstr(new Date()),T=txs.filter(t=>t.date===d),s=(ty,k)=>T.filter(t=>t.type===ty).reduce((a,t)=>a+t[k],0);
+ const tv=Object.values(stockMap()).reduce((a,e)=>a+Math.max(0,e.close)*(+e.i.cost||0),0);
+ const C=[['Sale bills today',T.filter(t=>t.type==='S').length],['Pairs/pieces sold',s('S','pairs')],['Sales value','₹'+inr(s('S','net'))],['Discount given','₹'+inr(s('S','disc'))],['GST included','₹'+inr(s('S','gst'))],['Sale returns','₹'+inr(s('R','net'))],['Purchases','₹'+inr(s('P','net'))],['Stock value (cost)','₹'+inr(tv)]];
+ $('#dc').innerHTML=C.map(c=>'<div class="card">'+c[0]+'<b>'+c[1]+'</b></div>').join('');
+}
+function renderAll(){renderProds();renderStock();renderLed();renderBook();renderDay()}
+async function exportX(){
+ if(!txs.length){$('#bcnt').textContent='Save at least one voucher first.';return}
+ const A=txs.map(t=>({Type:TY[t.type],No:t.no,Date:t.date,Time:t.time,Party:t.party||'CASH',Mode:t.mode,Ref:t.ref,Pairs:t.pairs,Value:t.sub,Discount:t.disc,'GST included':t.gst,Amount:t.net})),B=[];
+ txs.forEach(t=>t.lines.forEach(l=>B.push({Type:TY[t.type],No:t.no,Date:t.date,Product:l.name,Size:l.size,Qty:l.qty,MRP:l.mrp,Rate:l.rate,Amount:l.amt})));
+ const S=Object.values(stockMap()).map(e=>({Product:e.i.name,Opening:e.open,Purchased:e.pur,Sold:e.sold,Returned:e.ret,Closing:e.close}));
+ const wb=XLSX.utils.book_new();[['Vouchers',A],['Lines',B],['Stock',S]].forEach(([n,d])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d),n));
+ try{await dl.save({filename:'day-book-'+new Date().toISOString().slice(0,10)+'.xlsx',data:XLSX.write(wb,{bookType:'xlsx',type:'array'})})}catch(e){$('#bcnt').textContent=e&&e.code==='declined'?'Download cancelled.':'Could not save the file here.'}
+}
+function head(){$('#hs').textContent=shop.name;$('#ha').textContent=[shop.addr,shop.gstin&&'GSTIN '+shop.gstin].filter(Boolean).join(' · ');$('#hb').textContent=(shop.brand||'RishaBill')+' · by RishaTech';document.title=(shop.brand||'RishaBill')+': '+shop.name;$('#sn').value=shop.name;$('#sa').value=shop.addr;$('#sg').value=shop.gstin;$('#sb').value=shop.brand;foot()}
+function go(v){cur=v;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('.wrap>section').forEach(s=>s.classList.toggle('hide',s.id!=='v_'+v));renderAll()}
+/* build screens */
+$('#v_s').innerHTML=sec('s','SALE ENTRY',RO('s','Bill No.')+F('s_mob','Mobile [F1]','inputmode="tel" maxlength="10"')+F('s_cus','Name','placeholder="CASH" list="parties"')+F('s_adr','Address')+F('s_rem','Remark')+SEL('s_mode','Sale type',[['CASH','Cash'],['CREDIT','Credit (goes to ledger)']]),'Invoice Value');
+$('#v_r').innerHTML=sec('r','SALE RETURN',RO('r','Return No.')+F('r_ref','Against bill no.','placeholder="Optional"')+F('r_cus','Customer name','list="parties"')+SEL('r_mode','Refund mode',[['CASH','Cash refund'],['CREDIT','Credit note (ledger)']])+F('r_rem','Remark'),'Refund Value');
+$('#v_p').innerHTML=sec('p','PURCHASE ENTRY',RO('p','Voucher No.')+F('p_cus','Supplier name','list="parties"')+F('p_inv','Supplier invoice no.')+SEL('p_mode','Payment',[['CASH','Cash'],['CREDIT','Credit (goes to ledger)']])+F('p_rem','Remark'),'Purchase Value');
+$('#nav').innerHTML=[['s','SALE ENTRY'],['r','SALE RETURN'],['p','PURCHASE ENTRY'],['stock','STOCK STATUS'],['led','LEDGER A/C'],['book','DAY BOOK'],['master','ITEM MASTER'],['day','DAY SUMMARY']].map(x=>'<button data-v="'+x[0]+'"'+(x[0]==='s'?' class="on"':'')+'>'+x[1]+'</button>').join('');
+$('#nav').onclick=e=>{if(e.target.dataset.v)go(e.target.dataset.v)};
+['s','r','p'].forEach(k=>{
+ $('#'+k+'_save').onclick=()=>save(k);$('#'+k+'_sp').onclick=()=>save(k,1);
+ $('#'+k+'_pr').onclick=()=>{const b=draft(k);b.lines.length?showRc(b):msg(k,'Add at least one product to preview the bill.',1)};
+ $('#'+k+'_add').onclick=()=>addRow(k).querySelector('.p').focus();$('#'+k+'_clr').onclick=()=>{clearForm(k);msg(k,'Cleared.')};
+ addRow(k);refresh(k);
+});
+document.addEventListener('input',e=>{
+ const t=e.target,box=t.closest('[data-k]');if(!box)return;const k=box.dataset.k;
+ if(t.classList.contains('p')){const it=find(t.value);if(it){const tr=t.closest('tr');tr.querySelector('.m').value=it.mrp;tr.querySelector('.r').value=k==='p'?it.cost:it.rate}}
+ if(t.id==='r_ref'){const b=txs.find(x=>x.type==='S'&&x.no.toLowerCase()===t.value.trim().toLowerCase());if(b&&b.party&&!$('#r_cus').value)$('#r_cus').value=b.party}
+ refresh(k);
+});
+document.addEventListener('focusin',e=>{const tr=e.target.closest('tbody tr'),box=e.target.closest('[data-k]');if(!tr||!box||!tr.querySelector('.p'))return;const k=box.dataset.k,n=tr.querySelector('.p').value,it=find(n),st=it&&stockMap()[it.name.toLowerCase()];
+ $('#'+k+'_iN').textContent=n||'-';$('#'+k+'_iS').textContent=tr.querySelector('.s').value||'-';$('#'+k+'_iK').textContent=st?st.close:'-'});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')$('#ov').classList.add('hide');
+ if((e.key==='F2'||e.key==='F3')&&['s','r','p'].includes(cur)){e.preventDefault();save(cur,e.key==='F3');return}
+ const t=e.target;if(e.key==='Enter'&&t.classList&&t.classList.contains('fld')){e.preventDefault();const k=t.closest('[data-k]').dataset.k,f=$$('[data-k="'+k+'"] .fld'),i=f.indexOf(t);if(i<f.length-1)f[i+1].focus();else{addRow(k);$$('#'+k+'_rows tr:last-child .fld')[0].focus()}}
+});
+$('#ovx').onclick=()=>$('#ov').classList.add('hide');
+$('#lp').oninput=renderLed;$('#bf').onchange=renderBook;$('#xl').onclick=exportX;
+$('#lad').onclick=()=>{const p=$('#lp').value.trim(),a=parseFloat($('#la').value),m=$('#lmsg');
+ if(!p||isNaN(a)||a<=0){m.textContent='Enter a party name and an amount.';return}
+ led.push({ts:Date.now(),date:dstr(new Date()),party:p,type:$('#lt').value,amt:r2(a),note:$('#ln').value.trim()});ls.set('rb_led',led);$('#la').value='';$('#ln').value='';m.textContent=$('#lt').value+' of ₹'+inr(a)+' added.';renderLed()};
+$('#madd').onclick=()=>{const n=$('#mn').value.trim(),m=parseFloat($('#mm').value),r=parseFloat($('#mr').value),c=parseFloat($('#mc').value),o=parseInt($('#mo').value),out=$('#mmsg');
+ if(!n||isNaN(r)||r<0){out.textContent='Enter a product name and a sale rate.';return}
+ const d={name:n,mrp:isNaN(m)?r:m,rate:r,cost:isNaN(c)?0:c,open:isNaN(o)?0:o},ex=find(n);
+ if(ex){Object.assign(ex,d);out.textContent='Updated “'+n+'”.'}else{items.push(d);out.textContent='Added “'+n+'”.'}
+ ls.set('rb_items',items);renderMaster();['#mn','#mm','#mr','#mc','#mo'].forEach(s=>$(s).value='');$('#mn').focus()};
+[['#sn','name'],['#sa','addr'],['#sg','gstin'],['#sb','brand']].forEach(([s,k])=>$(s).addEventListener('input',e=>{shop[k]=e.target.value;ls.set('rb_shop',shop);head()}));
+function foot(){
+ const n=shop.name,b=shop.brand||'RishaBill';
+ $('#fs').textContent=n;$('#fa').textContent=shop.addr||'Store address: add it in Item Master › Store details';$('#lgt').textContent=b+' · '+n;
+ $('#fl').textContent='© '+new Date().getFullYear()+' RishaTech (rishatech.in). All rights reserved. '+b+' is created and distributed by RishaTech.';
+ $('#fx').textContent=b+' is proprietary software of RishaTech, licensed to '+n+' for its own business use and not transferable. Copying, modification, resale, distribution, sub-licensing or reverse engineering without written permission from RishaTech is prohibited. Tax rates and calculations are provided for convenience; please verify them with your accountant before filing returns. Provided “as is”, without warranty.';
+}
+const SALT='rishabill:',DEFU='sonideos',DEFH='99061d232a4bb1891bdc6df6bf224a99a851f737f7983590c97dd1691b1854c2';
+async function hashOf(u,p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+u.toLowerCase()+':'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let cred=ls.get('rb_cred',null),fails=0,until=0;const credH=()=>(cred&&cred.hash)||DEFH;
+const authed=()=>{try{return sessionStorage.getItem('rb_auth')==='1'}catch(e){return false}};
+function lock(on){document.body.classList.toggle('locked',on);$('#lg').classList.toggle('hide',!on);if(on){$('#lpw').value='';$('#lu').focus()}}
+async function login(){
+ const m=$('#lge');if(Date.now()<until){m.textContent='Too many attempts. Try again in '+Math.ceil((until-Date.now())/1000)+' seconds.';return}
+ const u=$('#lu').value.trim(),p=$('#lpw').value;let ok=false;
+ try{ok=u.toLowerCase()===DEFU&&(await hashOf(u,p))===credH()}catch(e){m.textContent='Login needs a secure (https) page.';return}
+ if(ok){fails=0;try{sessionStorage.setItem('rb_auth','1')}catch(e){}m.textContent='';$('#lu').value='';lock(false);go('s')}
+ else{fails++;m.textContent='Wrong user ID or password.';if(fails>=5){until=Date.now()+30000;fails=0}}
+}
+$('#lgo').onclick=login;$('#lpw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('#lu').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lpw').focus()});
+$('#lo').onclick=()=>{try{sessionStorage.removeItem('rb_auth')}catch(e){}lock(true)};
+$('#cpb').onclick=async()=>{const m=$('#cpm'),cp=$('#cp').value,np=$('#np').value;
+ if((await hashOf(DEFU,cp))!==credH()){m.textContent='Current password is wrong.';return}
+ if(np.length<6){m.textContent='New password must be at least 6 characters.';return}
+ cred={hash:await hashOf(DEFU,np)};ls.set('rb_cred',cred);$('#cp').value='';$('#np').value='';m.textContent='Password changed on this device.'};
+head();renderMaster();renderAll();lock(!authed());
+(async()=>{try{if(window.claude&&claude.use){dl=await claude.use('downloads');if(dl)$('#xl').hidden=false}}catch(e){}})();
+</script>
+</body>
+</html>
